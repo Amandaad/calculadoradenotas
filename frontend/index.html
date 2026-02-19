@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Notas - Escola Lírios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🎓 ESCOLA LÍRIOS</h1>
+                <p>Sistema de Gestão de Notas</p>
+            </div>
+        </header>
+
+        <nav class="navbar">
+            <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+            <button class="nav-btn" data-section="alunos">Alunos</button>
+            <button class="nav-btn" data-section="professores">Professores</button>
+            <button class="nav-btn" data-section="notas">Notas</button>
+            <button class="nav-btn" data-section="relatorios">Relatórios</button>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="section-header">
+                <h2>Dashboard</h2>
+            </div>
+            <div class="dashboard-grid">
+                <div class="card stats-card">
+                    <div class="stat-number" id="totalAlunos">0</div>
+                    <div class="stat-label">Total de Alunos</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stat-number" id="totalAprovados">0</div>
+                    <div class="stat-label">Alunos Aprovados</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stat-number" id="totalReprovados">0</div>
+                    <div class="stat-label">Alunos Reprovados</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stat-number" id="totalProfessores">0</div>
+                    <div class="stat-label">Total de Professores</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alunos Section -->
+        <section id="alunos" class="section">
+            <div class="section-header">
+                <h2>Gerenciar Alunos</h2>
+            </div>
+
+            <div class="form-container">
+                <h3>Cadastrar Novo Aluno</h3>
+                <form id="formAluno" class="form">
+                    <div class="form-group">
+                        <label for="matricula">Matrícula:</label>
+                        <input type="text" id="matricula" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nomeAluno">Nome do Aluno:</label>
+                        <input type="text" id="nomeAluno" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">✓ Cadastrar</button>
+                </form>
+            </div>
+
+            <div class="list-container">
+                <h3>Lista de Alunos</h3>
+                <div id="listaAlunos" class="list">
+                    <p class="empty-message">Nenhum aluno cadastrado</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professores Section -->
+        <section id="professores" class="section">
+            <div class="section-header">
+                <h2>Gerenciar Professores</h2>
+            </div>
+
+            <div class="form-container">
+                <h3>Cadastrar Novo Professor</h3>
+                <form id="formProfessor" class="form">
+                    <div class="form-group">
+                        <label for="idProfessor">ID do Professor:</label>
+                        <input type="text" id="idProfessor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nomeProfessor">Nome do Professor:</label>
+                        <input type="text" id="nomeProfessor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="disciplina">Disciplina:</label>
+                        <input type="text" id="disciplina" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">✓ Cadastrar</button>
+                </form>
+            </div>
+
+            <div class="list-container">
+                <h3>Lista de Professores</h3>
+                <div id="listaProfessores" class="list">
+                    <p class="empty-message">Nenhum professor cadastrado</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notas Section -->
+        <section id="notas" class="section">
+            <div class="section-header">
+                <h2>Inserir Notas</h2>
+            </div>
+
+            <div class="form-container">
+                <h3>Adicionar Nota a um Aluno</h3>
+                <form id="formNota" class="form">
+                    <div class="form-group">
+                        <label for="matriculaAluno">Matrícula do Aluno:</label>
+                        <select id="matriculaAluno" required>
+                            <option value="">Selecione um aluno</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="disciplinaNota">Disciplina:</label>
+                        <input type="text" id="disciplinaNota" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="valorNota">Nota (0-10):</label>
+                        <input type="number" id="valorNota" min="0" max="10" step="0.1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">✓ Adicionar Nota</button>
+                </form>
+            </div>
+
+            <div class="list-container">
+                <h3>Encontrar Notas de um Aluno</h3>
+                <form id="formBuscaNotas" class="form">
+                    <div class="form-group">
+                        <label for="matriculaConsulta">Matrícula:</label>
+                        <input type="text" id="matriculaConsulta" placeholder="Digite a matrícula">
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Consultar</button>
+                </form>
+                <div id="notasAluno" class="result-container"></div>
+            </div>
+        </section>
+
+        <!-- Relatórios Section -->
+        <section id="relatorios" class="section">
+            <div class="section-header">
+                <h2>Relatórios e Consultas</h2>
+            </div>
+
+            <div class="report-grid">
+                <div class="card report-card">
+                    <h3>Alunos Aprovados</h3>
+                    <button onclick="app.mostrarAprovados()" class="btn btn-secondary">Ver Aprovados</button>
+                    <div id="aprovados" class="result-container"></div>
+                </div>
+
+                <div class="card report-card">
+                    <h3>Alunos Reprovados</h3>
+                    <button onclick="app.mostrarReprovados()" class="btn btn-secondary">Ver Reprovados</button>
+                    <div id="reprovados" class="result-container"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Consultar Média de um Aluno</h3>
+                    <form id="formConsultaMedia" class="form">
+                        <div class="form-group">
+                            <label for="matriculaMedia">Matrícula:</label>
+                            <input type="text" id="matriculaMedia" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary">Consultar</button>
+                    </form>
+                    <div id="mediaAluno" class="result-container"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

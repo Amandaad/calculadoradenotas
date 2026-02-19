@@ -1,0 +1,130 @@
+╔════════════════════════════════════════════════════════════════╗
+║     GUIA RÁPIDO - SISTEMA DE NOTAS ESCOLA LÍRIOS              ║
+╚════════════════════════════════════════════════════════════════╝
+
+🚀 STARTUP RÁPIDO (Escolha uma opção):
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🌐 OPÇÃO 1: WEB (Mais Fácil)
+  
+  1. Vá para: c:\...\calculadora\frontend\
+  2. Clique 2x em: index.html
+  3. ✅ Pronto! Comece a usar
+
+  ✨ Vantagens:
+    • Interface visual e intuitiva
+    • Dados salvos automaticamente
+    • Responsivo (funciona em mobile)
+    • Sem compilação necessária
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ☕ OPÇÃO 2: JAVA CLI (Recomendado para Professores)
+  
+  1. Abra CMD na pasta: calculadora\src\main\java\
+  2. Execute:
+     javac com\escola_lirios\*.java
+  3. Depois:
+     java com.escola_lirios.SistemaNotas
+  
+  ✨ Vantagens:
+    • Demonstra conceitos de POO
+    • Menu interativo com Scanner
+    • Completo e robusto
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🧪 OPÇÃO 3: TESTE (Ver Sistema Funcionando)
+  
+  1. Na pasta: calculadora\src\main\java\
+  2. Execute:
+     javac com\escola_lirios\*.java
+  3. Depois:
+     java com.escola_lirios.Teste
+  
+  ✨ O que faz:
+    • Cria 3 alunos automaticamente
+    • Adiciona notas
+    • Calcula médias
+    • Exibe relatórios
+    • Mostra logs de tudo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+📚 ESTRUTURA DE ARQUIVOS:
+
+calculadora/
+├── 📂 src/main/java/com/escola_lirios/
+│   ├── Aluno.java               👤 Aluno com notas
+│   ├── Nota.java                📝 Nota por disciplina
+│   ├── Professor.java           👨‍🏫 Professor
+│   ├── Escola.java              🏫 Gerencia tudo
+│   ├── SistemaNotas.java        🎮 Menu com Scanner
+│   └── Teste.java               🧪 Testes automáticos
+│
+├── 📂 frontend/
+│   ├── index.html               🌐 Interface Web
+│   ├── style.css                🎨 Estilos
+│   └── script.js                ⚙️  Lógica JavaScript
+│
+├── README.md                    📖 Documentação
+├── INSTRUÇÕES.txt               📋 Instruções detalhadas
+├── GUIA_RÁPIDO.txt              👀 Este arquivo
+└── pom.xml                      🔧 Configuração Maven
+
+
+✅ CADA REQUISITO ATENDIDO:
+
+ ✔ Cadastrar aluno               → Aluno.java, formulário Web
+ ✔ Inserir notas                 → Nota.java, adicionarNota()
+ ✔ Calcular média automaticamente → calcularMedia()
+ ✔ Mostrar situação              → obterSituacao() (Aprovado/Reprovado)
+ ✔ Listar alunos                 → listarAlunos() em Escola
+ ✔ Menu interativo Scanner       → SistemaNotas.java
+ ✔ Linguagem POO                 → 5 classes com encapsulamento
+ ✔ Java                          → Código 100% Java
+ ✔ HTML + CSS + JavaScript       → Frontend web completo
+ ✔ Nome: Lírios                  → "Escola Lírios" em todo lugar
+
+
+🎯 CRITÉRIO DE APROVAÇÃO:
+
+  Média >= 7.0  →  ✅ APROVADO
+  Média < 7.0   →  ❌ REPROVADO
+
+
+💾 DADOS:
+
+  Java (CLI):        Memória (perde ao fechar)
+  Web (Frontend):    localStorage (persiste)
+
+
+📞 SUPORTE RÁPIDO:
+
+  "Não compila!" 
+  → Verifique se Java JDK está instalado
+  → Use: java -version
+
+  "Arquivo não encontrado"
+  → Use caminho completo ou cd correto
+
+  "Navegador não abre HTML"
+  → Clique 2x direto no arquivo
+  → Ou use: python -m http.server 8000
+
+  "Dados sumiram"
+  → no Java: Normal (em memória)
+  → no Web: Execute: localStorage.clear()
+
+
+═════════════════════════════════════════════════════════════════
+
+Pronto para começar? 🚀
+
+Escolha a opção 1 (WEB) para experiência visual
+ou opção 2 (JAVA) para demonstração de POO!
+
+═════════════════════════════════════════════════════════════════

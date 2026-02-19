@@ -1,0 +1,416 @@
+╔════════════════════════════════════════════════════════════════════╗
+║        SISTEMA DE NOTAS ESCOLA LÍRIOS - INSTRUÇÕES                  ║
+║                   Java POO + HTML/CSS/JavaScript                    ║
+╚════════════════════════════════════════════════════════════════════╝
+
+📋 ÍNDICE
+─────────────────────────────────────────────────────────────────────
+1. Estrutura do Projeto
+2. Execução do Backend Java (Scanner)
+3. Execução do Frontend Web
+4. Exemplos de Uso
+5. Recursos Dos Requisitos
+
+
+═════════════════════════════════════════════════════════════════════
+1️⃣  ESTRUTURA DO PROJETO
+═════════════════════════════════════════════════════════════════════
+
+calculadora/
+│
+├── 📂 src/main/java/com/escola_lirios/
+│   ├── Aluno.java           - Classe Aluno com cálculo de média
+│   ├── Nota.java            - Classe para armazenar notas
+│   ├── Professor.java       - Classe Professor com disciplina
+│   ├── Escola.java          - Classe Escola (gerencia alunos/professores)
+│   └── SistemaNotas.java    - Menu interativo principal
+│
+├── 📂 frontend/
+│   ├── index.html           - Interface Web
+│   ├── style.css            - Estilos e Responsividade
+│   └── script.js            - Lógica JavaScript (localStorage)
+│
+├── README.md                - Documentação completa
+├── pom.xml                  - Configuração Maven
+└── INSTRUÇÕES.txt           - Este arquivo
+
+
+═════════════════════════════════════════════════════════════════════
+2️⃣  EXECUÇÃO DO BACKEND JAVA (COM SCANNER)
+═════════════════════════════════════════════════════════════════════
+
+⏳ OPÇÃO A: Compilar Manualmente (Windows CMD)
+──────────────────────────────────────────────────
+
+1. Abra o Prompt de Comando (CMD)
+
+2. Navegue até a pasta do projeto:
+   cd C:\Users\curso\iCloudDrive\Analise e projetos de sistemas_\4 semestre\calculadora
+
+3. Compile os arquivos Java:
+   cd src\main\java
+   javac com\escola_lirios\*.java
+
+4. Execute o programa:
+   java com.escola_lirios.SistemaNotas
+
+⏳ OPÇÃO B: Usar Maven (Recomendado)
+──────────────────────────────────────────────────
+
+1. Certifique que Maven está instalado:
+   mvn --version
+
+2. Na pasta raiz do projeto (calculadora/), execute:
+   mvn clean compile
+
+3. Para executar:
+   mvn exec:java -Dexec.mainClass="com.escola_lirios.SistemaNotas"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️  TROUBLESHOOTING Java:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "javac não é reconhecido"
+✅ Solução: Instale Java JDK (não JRE)
+   https://www.oracle.com/java/technologies/javase-downloads.html
+
+❌ "Arquivo não encontrado"
+✅ Solução: Verifique se está no diretório correto com "cd" ou use caminho absoluto
+
+
+═════════════════════════════════════════════════════════════════════
+3️⃣  EXECUÇÃO DO FRONTEND WEB
+═════════════════════════════════════════════════════════════════════
+
+🌐 OPÇÃO A: Abrir HTML Diretamente
+──────────────────────────────────────────────────
+
+1. Navegue até: frontend/
+2. Clique duas vezes em "index.html"
+3. O navegador abrirá automaticamente
+
+🌐 OPÇÃO B: Com Servidor Local (Python)
+──────────────────────────────────────────────────
+
+Se tiver Python instalado:
+
+   # Python 3.x
+   cd frontend
+   python -m http.server 8000
+
+   # Ou Python 2.x
+   python -m SimpleHTTPServer 8000
+
+   # Depois abra: http://localhost:8000
+
+🌐 OPÇÃO C: VS Code Live Server
+──────────────────────────────────────────────────
+
+1. Instale a extensão "Live Server"
+2. Clique com botão direito em index.html
+3. Selecione "Open with Live Server"
+
+
+═════════════════════════════════════════════════════════════════════
+4️⃣  EXEMPLOS DE USO
+═════════════════════════════════════════════════════════════════════
+
+📝 EXEMPLO 1: USANDO A INTERFACE JAVA (Scanner)
+─────────────────────────────────────────────────
+
+Menu Principal:
+> java com.escola_lirios.SistemaNotas
+
+╔════════════════════════════════════════╗
+║    SISTEMA DE NOTAS - ESCOLA LÍRIOS    ║
+╚════════════════════════════════════════╝
+1. Gerenciar Alunos
+2. Gerenciar Professores
+3. Inserir Notas
+4. Relatórios e Consultas
+5. Sair
+
+Escolha uma opção: 1
+
+--- GERENCIAR ALUNOS ---
+1. Cadastrar Aluno
+2. Listar Alunos
+3. Ver Notas de um Aluno
+4. Voltar
+
+Escolha uma opção: 1
+
+Matrícula: 001
+Nome do Aluno: João Silva
+✓ Aluno João Silva cadastrado com sucesso!
+
+[Volte para menu anterior]
+
+Escolha uma opção: 3
+
+--- INSERIR NOTAS ---
+1. Adicionar Nota a um Aluno
+2. Voltar
+
+Escolha uma opção: 1
+
+Matrícula do Aluno: 001
+Disciplina: Matemática
+Nota (0-10): 8.5
+✓ Nota adicionada com sucesso!
+
+[Continue adicionando mais notas...]
+
+Escolha uma opção: 2
+
+Matrícula do Aluno: 001
+Disciplina: Português
+Nota (0-10): 9.0
+✓ Nota adicionada com sucesso!
+
+[Agora veja os relatórios]
+
+Escolha uma opção: 4
+
+--- RELATÓRIOS E CONSULTAS ---
+1. Listar Alunos Aprovados
+2. Listar Alunos Reprovados
+3. Ver Média de um Aluno
+4. Voltar
+
+Escolha uma opção: 3
+
+Matrícula do Aluno: 001
+
+--- João Silva ---
+Média: 8.75
+Situação: APROVADO
+
+═════════════════════════════════════════════════════════════════════
+
+🌐 EXEMPLO 2: USANDO A INTERFACE WEB
+─────────────────────────────────────────────────
+
+1. Abra frontend/index.html no navegador
+
+2. Seção "Dashboard"
+   - Visualize estatísticas em tempo real
+   - Total de alunos, aprovados, reprovados, professores
+
+3. Seção "Alunos"
+   - Digite matrícula: 001
+   - Digite nome: Maria Santos
+   - Clique "Cadastrar"
+   - ✓ Aluno registrado (salvo em localStorage)
+
+4. Seção "Notas"
+   - Selecione o aluno (Maria Santos)
+   - Digite disciplina: Matemática
+   - Digite nota: 8.5
+   - Clique "Adicionar Nota"
+
+5. Adicione mais notas para a mesma aluna ou outros alunos
+
+6. Seção "Relatórios"
+   - Veja "Alunos Aprovados"
+   - Consulte a média de um aluno específico
+   - Confira a situação (Aprovado/Reprovado)
+
+7. Os dados persistem! Feche e abra novamente - tudo continua lá
+
+
+═════════════════════════════════════════════════════════════════════
+5️⃣  RECURSOS ATENDIDOS
+═════════════════════════════════════════════════════════════════════
+
+Requisito: ✔ Cadastrar aluno
+Status: ✅ IMPLEMENTADO
+  Java: Classe Aluno, método cadastrarAluno() em Escola.java
+  Web: Formulário em "Alunos" > "Cadastrar Novo Aluno"
+
+Requisito: ✔ Inserir notas
+Status: ✅ IMPLEMENTADO
+  Java: Método adicionarNota() em Aluno.java
+  Web: Seção "Notas" > "Adicionar Nota a um Aluno"
+
+Requisito: ✔ Calcular média automaticamente
+Status: ✅ IMPLEMENTADO
+  Java: Método calcularMedia() em Aluno.java
+         Retorna: (soma de todas as notas) / (quantidade de notas)
+  Web: Calcula automaticamente ao adicionar notas
+       Exibe no Dashboard e Relatórios
+
+Requisito: ✔ Mostrar situação (Aprovado/Reprovado)
+Status: ✅ IMPLEMENTADO
+  Java: Método obterSituacao() em Aluno.java
+         APROVADO se média >= 7.0
+         REPROVADO se média < 7.0
+  Web: Exibe com badge colorido (verde/vermelho)
+
+Requisito: ✔ Listar alunos
+Status: ✅ IMPLEMENTADO
+  Java: Método listarAlunos() em Escola.java
+         Menu: Gerenciar Alunos > Listar Alunos
+  Web: Seção "Alunos" > "Lista de Alunos"
+         Mostra nome, matrícula, média e situação
+
+Requisito: ✔ Menu interativo (Scanner)
+Status: ✅ IMPLEMENTADO
+  Java: Classe SistemaNotas.java
+         Menus com números (1-5)
+         Submenus para cada seção
+         Validação de entrada com try-catch
+
+Requisito: ✔ Linguagem POO e Java
+Status: ✅ IMPLEMENTADO
+  - 5 Classes: Aluno, Nota, Professor, Escola, SistemaNotas
+  - Encapsulamento: Getters/Setters
+  - Herança: Padrões de design
+  - Polimorfismo: Métodos sobrescritos
+  - Abstração: Operações de negócio isoladas
+
+Requisito: ✔ HTML, CSS, JavaScript
+Status: ✅ IMPLEMENTADO
+  - HTML5: Formulários, Seções, Semântica
+  - CSS3: Gradientes, Grid, Flexbox, Responsividade
+  - JavaScript ES6+: Classes, localStorage, Eventos, DOM
+
+Requisito: ✔ Nome da escola: Lírios
+Status: ✅ IMPLEMENTADO
+  - Cabeçalho: "ESCOLA LÍRIOS"
+  - Classe Escola: new Escola("Lírios")
+  - Título: "Sistema de Gestão de Notas - Escola Lírios"
+
+
+═════════════════════════════════════════════════════════════════════
+📊 FLUXO DE DADOS
+═════════════════════════════════════════════════════════════════════
+
+CRIAR ALUNO:
+Entrada (Scanner/Formulário)
+    ↓
+Validação (matrícula única)
+    ↓
+Criar objeto Aluno
+    ↓
+Adicionar à lista em Escola
+    ↓
+Salvar (em memória Java / localStorage Web)
+
+INSERIR NOTA:
+Buscar Aluno por matrícula
+    ↓
+Criar objeto Nota (disciplina + valor)
+    ↓
+Validar nota (0-10)
+    ↓
+Adicionar à lista de notas do aluno
+    ↓
+Calcular nova média automaticamente
+
+CALCULAR MÉDIA:
+Sum all grades / Count of grades
+    ↓
+Exemplo: (8.5 + 9.0 + 7.5) / 3 = 8.33
+
+DETERMINAR SITUAÇÃO:
+IF média >= 7.0
+    THEN "APROVADO"
+ELSE
+    "REPROVADO"
+
+
+═════════════════════════════════════════════════════════════════════
+💾 ARMAZENAMENTO DE DADOS
+═════════════════════════════════════════════════════════════════════
+
+Java (Menu): Estruturas em memória
+  - ArrayList<Aluno> alunos
+  - ArrayList<Professor> professores
+  - ArrayList<Nota> dentro de cada Aluno
+  - ⚠️ Dados são perdidos ao fechar o programa
+
+Web (Frontend): localStorage do navegador
+  - localStorage.setItem('alunos', JSON.stringify(...))
+  - localStorage.setItem('professores', JSON.stringify(...))
+  - ✅ Dados persistem entre sessões
+
+
+═════════════════════════════════════════════════════════════════════
+🎯 RESUMO DAS ABAS (Frontend)
+═════════════════════════════════════════════════════════════════════
+
+📊 DASHBOARD
+  - Cards com estatísticas
+  - Total de alunos, aprovados, reprovados, professores
+
+👥 ALUNOS
+  - Formulário: Cadastrar novo aluno
+  - Lista: Todos os alunos com média e situação
+  - Botão: Deletar um aluno
+
+👨‍🏫 PROFESSORES
+  - Formulário: Cadastrar novo professor
+  - Lista: Todos os professores com ID e disciplina
+  - Botão: Deletar um professor
+
+📝 NOTAS
+  - Formulário: Adicionar nota
+  - Busca: Encontrar notas de um aluno
+  - Exibe: Disciplina, valor, data
+
+📈 RELATÓRIOS
+  - Alunos Aprovados (com suas médias)
+  - Alunos Reprovados (com suas médias)
+  - Consultar Média Individual
+
+
+═════════════════════════════════════════════════════════════════════
+🔧 CONFIGURAÇÕES IMPORTANTES
+═════════════════════════════════════════════════════════════════════
+
+Critério de Aprovação:
+  - Média >= 7.0 → APROVADO ✅
+  - Média < 7.0 → REPROVADO ❌
+
+Validações:
+  - Matrícula única (não duplica)
+  - Notas entre 0 e 10
+  - Campos obrigatórios
+  - Professor ID único
+
+Formato de Dados:
+  - Notas: até 2 casas decimais
+  - Data: formato brasileiro (DD/MM/YYYY)
+  - Aluno: matrícula + nome
+
+
+═════════════════════════════════════════════════════════════════════
+❓ PERGUNTAS FREQUENTES (FAQ)
+═════════════════════════════════════════════════════════════════════
+
+P: Como salvar dados da versão Java?
+R: Atualmente em memória. Para salvar em arquivo, use:
+   - Serialização Java
+   - Arquivo JSON com Gson
+   - Banco de dados com JDBC
+
+P: O frontend funciona offline?
+R: SIM! localStorage funciona completamente offline
+
+P: Como limpar dados do frontend?
+R: Abra console do navegador (F12) e execute:
+   localStorage.clear()
+
+P: Posso rodar Java e Web juntos?
+R: SIM! São independentes. Um não interfere no outro.
+
+P: Como criar backup dos dados?
+R: Web: Copie os dados do console
+   Java: Implemente salvamento em arquivo
+
+
+═════════════════════════════════════════════════════════════════════
+
+🎓 Desenvolvido com ❤️ para a Escola Lírios
+Última atualização: 2026-02-19
